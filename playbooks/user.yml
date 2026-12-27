@@ -5,14 +5,12 @@
   gather_facts: false
   vars_files:
     - vars/users.yml
-
   tasks:
     - name: create a group
       ansible.builtin.group:
         name:  "{{ item.job }}"
         state: present
       loop: "{{ Trainees}}"
-
     - name: create a user
       ansible.builtin.user:
         name: "{{item.name}}"
@@ -24,7 +22,6 @@
         group: "{{item.name}}"
         groups: "{{ 'dev' if item.job == 'developer' else 'devs' }}" 
       loop: "{{ Trainees }}"
-
     - name: display
       ansible.builtin.debug:
         msg: " user creation is successfully"
