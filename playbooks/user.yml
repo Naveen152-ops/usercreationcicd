@@ -20,7 +20,7 @@
         home: " /home/{{ item.name}}"
         password: "{{ gogo | password_hash('sha512') }}"
         group: "{{item.name}}"
-        groups: "{{ 'dev' if item.job == 'developer' else 'devs' }}" 
+        groups: "{{'dev' if item.job == 'developer' else 'developer'}}" 
       loop: "{{ Trainees }}"
     - name: display
       ansible.builtin.debug:
