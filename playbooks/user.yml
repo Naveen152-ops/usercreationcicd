@@ -27,5 +27,5 @@
 
     - name: Display user creation status
       ansible.builtin.debug:
-        msg: "User creation was successful"
+        msg: "User creation was successfully"
 ...
