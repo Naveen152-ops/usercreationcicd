@@ -3,26 +3,29 @@
   hosts: all
   become: true
   gather_facts: false
+
   vars_files:
     - vars/users.yml
+
   tasks:
-    - name: create a group
+    - name: Create a group
       ansible.builtin.group:
-        name: "{{item.job}}"
+        name: "{{ item.job }}"
         state: present
-      loop: "{{Trainees}}"
-    - name: create a user
+      loop: "{{ Trainees }}"
+
+    - name: Create a user
       ansible.builtin.user:
-        name: "{{item.name}}"
+        name: "{{ item.name }}"
         state: present
         shell: /bin/bash
-        comment: "create the user"
-        home: "/home/{{item.name}}"
-        password: "{{gogo | password_hash('sha512')}}"
-        group: "{{item.name}}"
-        groups: "{{'dev' if item.job == 'developer' else 'developer'}}" 
-      loop: "{{Trainees}}"
-    - name: display
+        comment: "Create the user"
+        home: "/home/{{ item.name }}"
+        password: "{{ 'gogo' | password_hash('sha512') }}"
+        group: "{{ item.job }}"
+      loop: "{{ Trainees }}"
+
+    - name: Display user creation status
       ansible.builtin.debug:
-        msg: "user creation is successfully"
+        msg: "User creation was successful"
 ...
