@@ -32,7 +32,7 @@ jobs:
         run: yamllint .
 
       - name: Install Ansible collections
-        run: ansible-galaxy collection install -r requirements.yml
+        run: ansible-galaxy collection install -r requirements.yml --no-deps
 
       - name: Ansible Syntax Check
         run: ansible-playbook --syntax-check playbooks/site.yml
