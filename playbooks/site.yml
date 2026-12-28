@@ -1,0 +1,8 @@
+---
+- name: install nginx
+  hosts: sri
+  become: true
+
+  roles:
+   - user
+
