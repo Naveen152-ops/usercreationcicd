@@ -26,8 +26,7 @@ jobs:
       - name: Install Ansible and Validation Tools
         run: |
           python -m pip install --upgrade pip
-          pip install ansible-core ansible-lint yamllint
-          ansible-galaxy collection install community.general ansible.posix
+          pip install ansible ansible-lint yamllint
 
 
       - name: YAML Lint
