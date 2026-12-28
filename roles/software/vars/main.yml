@@ -1,7 +1,7 @@
 #SPDX-License-Identifier: MIT-0
 ---
-# vars file for roles/user
+# vars file for roles/software
 software_name:
-  -  nginx
-  -  git
-  -  tree
+  - nginx
+  - git
+  - tree
