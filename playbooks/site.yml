@@ -4,5 +4,6 @@
   become: true
 
   roles:
-    - user
+    #- user
     - software
+    - service
