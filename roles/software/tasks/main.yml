@@ -5,4 +5,4 @@
   ansible.builtin.package:
     name: "{{ item }}"
     state: latest
-  loop: "{{ software_install }}"
+  loop: "{{ software_name }}"
