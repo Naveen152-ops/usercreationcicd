@@ -1,0 +1,11 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for roles/lvm
+device_name: /dev/sdc
+vg_name: Axvg
+pe_size: 16
+lv_name: Axlv
+lv_size: 256
+fs_type: xfs
+mnt: /Axmnt
+
