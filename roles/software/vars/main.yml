@@ -2,6 +2,6 @@
 ---
 # vars file for roles/software
 software_name:
-  - nginx
+  - httpd
   - git
   - tree
