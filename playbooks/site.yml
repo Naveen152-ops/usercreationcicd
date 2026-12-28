@@ -1,8 +1,7 @@
 ---
-- name: user creation
+- name: User creation
   hosts: sri
   become: true
 
   roles:
-   - user
-
+    - user
