@@ -28,11 +28,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install ansible-core ansible-lint yamllint
 
+      - name: Install Ansible collections
+        run: ansible-galaxy collection install -r requirements.yml --no-deps
+
       - name: YAML Lint
         run: yamllint .
 
-      - name: Install Ansible collections
-        run: ansible-galaxy collection install -r requirements.yml --no-deps
+      - name: Validate Ansible
+        run: ansible-lint --offline
 
       - name: Ansible Syntax Check
         run: ansible-playbook --syntax-check playbooks/site.yml
