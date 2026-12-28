@@ -1,5 +1,5 @@
 ---
-- name: install nginx
+- name: user creation
   hosts: sri
   become: true
 
