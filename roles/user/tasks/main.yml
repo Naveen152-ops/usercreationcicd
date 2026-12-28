@@ -5,7 +5,7 @@
   ansible.builtin.group:
     name: "{{ item.job }}"
     state: present
-  loop: "{{ Trainees }}"
+  loop: "{{ trainees }}"
 - name: Create a user
   ansible.builtin.user:
     name: "{{ item.name }}"
@@ -16,7 +16,7 @@
     password: "{{ 'gogo' | password_hash('sha512') }}"
     group: "{{ item.job }}"
     groups: "{{ 'dev' if item.job == 'developer' else 'developer' }}"
-  loop: "{{ Trainees }}"
+  loop: "{{ trainees }}"
 - name: Display user creation status
   ansible.builtin.debug:
     msg: "Users creation was successfully"

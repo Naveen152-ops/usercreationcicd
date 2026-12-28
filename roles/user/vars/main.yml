@@ -1,7 +1,7 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # vars file for roles/user
-Trainees:
+trainees:
   - name: sai2
     job: developer
   - name: sri2
