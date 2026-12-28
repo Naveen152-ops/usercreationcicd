@@ -31,6 +31,9 @@ jobs:
       - name: YAML Lint
         run: yamllint .
 
+      - name: Install Ansible collections
+        run: ansible-galaxy collection install -r requirements.yml
+
       - name: Ansible Syntax Check
         run: ansible-playbook --syntax-check playbooks/site.yml
 
