@@ -1,4 +1,9 @@
 ---
 collections:
-  - name: community.general
-  - name: ansible.posix
+  - name: https://github.com/ansible-collections/community.general.git
+    type: git
+    version: main
+
+  - name: https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: main
