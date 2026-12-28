@@ -1,14 +1,8 @@
 #SPDX-License-Identifier: MIT-0
 ---
-# tasks file for roles/servicemanagement
-- name: check the service is active or not
-  ansible.builtin.command:
-    cmd: systemctl is-active {{ service_name }}
-  register: out
-  changed_when: false
-  failed_when: false
-- name: start the services
+# tasks file for roles/service
+- name: Start the service
   ansible.builtin.systemd_service:
     name: "{{ service_name }}"
     state: started
-  when: out.stdout != 'active'
+    enabled: true
